@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>img,svg,video{max-width:100%;height:auto;display:block}</style>
+<meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testify Solutions</title>
+  <meta name="description" content="Testify Solutions — get in touch to find out how we can help you. Reach us at shrutikapile16@gmail.com.">
+  <meta property="og:title" content="Testify Solutions">
+  <meta property="og:description" content="Testify Solutions — clear, honest results for the people and organisations we work with.">
+  <meta property="og:type" content="website">
+  <!-- DEPLOY STEP: replace the two placeholders below with the live absolute URL -->
+  <meta property="og:url" content="DEPLOY_URL">
+  <meta property="og:image" content="DEPLOY_URL/assets/hero-bg.jpg">
+  <meta name="theme-color" content="#1a4d8f">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── Brand tokens ── */
+    :root {
+      --brand-bg: #ffffff;
+      --brand-fg: #111111;
+      --brand-accent: #1a4d8f;
+      --brand-accent-2: #133767;
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+
+      /* Extended palette */
+      --canvas: #f7f8fc;
+      --panel: #ffffff;
+      --panel-alt: #eef1f8;
+      --border: #d4dbe8;
+      --text-muted: #5a6478;
+      --text-secondary: #374151;
+      --accent-soft: rgba(26, 77, 143, 0.08);
+      --accent-glow: rgba(26, 77, 143, 0.18);
+
+      /* Spacing */
+      --gap: clamp(1.5rem, 4vw, 3rem);
+      --section-pad: clamp(4rem, 8vw, 7rem);
+      --container: 72rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+    }
+
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    img, svg, video { max-width: 100%; height: auto; display: block; }
+
+    html {
+      overflow-x: clip;
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+    body {
+      overflow-x: clip;
+      background: var(--canvas);
+      color: var(--brand-fg);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Background environment layer ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 10% 20%, rgba(26,77,143,0.04) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 50% at 90% 80%, rgba(26,77,143,0.03) 0%, transparent 70%);
+    }
+
+    /* ── Skip link ── */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 1rem;
+      z-index: 9999;
+      background: var(--brand-accent);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 1rem; }
+
+    /* ── Container ── */
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 5vw, 3rem);
+    }
+
+    /* ── Typography scale ── */
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--brand-fg);
+    }
+    h1 { font-size: clamp(2.4rem, 5.5vw, 4.2rem); }
+    h2 { font-size: clamp(1.9rem, 3.5vw, 2.8rem); }
+    h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
+    h4 { font-size: 1rem; font-weight: 600; }
+    p { font-size: clamp(0.9375rem, 1.1vw, 1.0625rem); color: var(--text-secondary); max-width: 68ch; }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      border-radius: 6px;
+      padding: 0.75rem 1.75rem;
+      transition: background 0.22s var(--ease-out), transform 0.18s var(--ease-out), box-shadow 0.22s var(--ease-out);
+      white-space: nowrap;
+      text-shadow: none;
+    }
+    .btn-primary {
+      background: var(--brand-accent);
+      color: #fff;
+      box-shadow: 0 2px 12px rgba(26,77,143,0.22);
+    }
+    .btn-primary:hover, .btn-primary:focus-visible {
+      background: var(--brand-accent-2);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(26,77,143,0.32);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--brand-accent);
+      border: 2px solid var(--brand-accent);
+    }
+    .btn-ghost:hover, .btn-ghost:focus-visible {
+      background: var(--accent-soft);
+      border-color: var(--brand-accent-2);
+      color: var(--brand-accent-2);
+      transform: translateY(-2px);
+    }
+    @media (pointer: coarse) {
+      .btn { min-height: 44px; }
+    }
+    :focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }
+
+    /* ── Kicker label ── */
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 1rem;
+    }
+
+    /* ── Section divider ── */
+    .section-rule {
+      display: block;
+      width: 48px;
+      height: 3px;
+      background: var(--brand-accent);
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ─────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────── */
+    .page-hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding-top: 6rem; /* clear fixed header */
+    }
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .page-hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .page-hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        105deg,
+        rgba(255,255,255,0.97) 0%,
+        rgba(255,255,255,0.90) 40%,
+        rgba(247,248,252,0.70) 70%,
+        rgba(247,248,252,0.40) 100%
+      );
+    }
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding-block: clamp(4rem, 8vh, 6rem);
+    }
+    .page-hero-inner {
+      max-width: 42rem;
+    }
+    .page-hero-kicker {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brand-accent);
+      margin-bottom: 1.25rem;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.6s var(--ease-out) 0.1s forwards;
+    }
+    .page-hero-inner h1 {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.7s var(--ease-out) 0.22s forwards;
+    }
+    .page-hero-inner h1 em {
+      font-style: normal;
+      color: var(--brand-accent);
+      position: relative;
+    }
+    .page-hero-inner h1 em::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--brand-accent);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: underlineIn 0.5s var(--ease-out) 0.9s forwards;
+    }
+    .page-hero-inner .hero-lede {
+      max-width: 56ch;
+      margin-top: 1.5rem;
+      font-size: clamp(1rem, 1.3vw, 1.125rem);
+      line-height: 1.7;
+      color: var(--text-secondary);
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.7s var(--ease-out) 0.4s forwards;
+    }
+    .page-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2.25rem;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: fadeUp 0.6s var(--ease-out) 0.58s forwards;
+    }
+    .hero-scroll-cue {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      opacity: 0;
+      animation: fadeUp 0.5s var(--ease-out) 1.1s forwards;
+    }
+    .hero-scroll-cue span {
+      font-size: 0.6875rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+    }
+    .hero-scroll-cue svg {
+      width: 20px;
+      height: 20px;
+      animation: bounce 2s var(--ease-in-out) -0.5s infinite;
+    }
+
+    /* ── Marquee ── */
+    .marquee-band {
+      background: var(--brand-accent);
+      overflow: hidden;
+      padding-block: 0.75rem;
+      position: relative;
+      z-index: 1;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 32s linear -4s infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      padding-inline: 2rem;
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.88);
+      white-space: nowrap;
+    }
+    .marquee-item::after {
+      content: '·';
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ── About section ── */
+    #about {
+      padding-block: var(--section-pad);
+      background: var(--panel);
+      position: relative;
+      z-index: 1;
+    }
+    .split-band {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: stretch;
+    }
+    .split-image-col {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+    .split-image-col img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s var(--ease-out);
+    }
+    .split-image-col:hover img { transform: scale(1.03); }
+    .split-content-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.25rem;
+    }
+    .split-content-col p + p { margin-top: 0.75rem; }
+    @media (max-width: 768px) {
+      .split-band { grid-template-columns: 1fr; }
+      .split-image-col { aspect-ratio: 16/9; }
+    }
+
+    /* ── Services section ── */
+    #services {
+      padding-block: var(--section-pad);
+      background: var(--canvas);
+      position: relative;
+      z-index: 1;
+    }
+    .services-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: start;
+    }
+    .services-text { display: flex; flex-direction: column; gap: 1rem; }
+    .services-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.25rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+    }
+    .services-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--brand-accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s var(--ease-out);
+    }
+    .services-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(26,77,143,0.12); }
+    .services-card:hover::before { transform: scaleX(1); }
+    .services-card-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--accent-soft);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .services-card-icon svg { color: var(--brand-accent); }
+    @media (max-width: 768px) {
+      .services-layout { grid-template-columns: 1fr; }
+    }
+
+    /* ── Why Us section ── */
+    #why-us {
+      padding-block: var(--section-pad);
+      background: var(--panel);
+      position: relative;
+      z-index: 1;
+    }
+    .why-us-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: stretch;
+    }
+    .differentiators-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    .diff-card {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      transition: transform 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out), border-color 0.22s;
+    }
+    .diff-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(26,77,143,0.09);
+      border-color: var(--brand-accent);
+    }
+    .diff-card-num {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--brand-accent);
+      opacity: 0.3;
+      line-height: 1;
+    }
+    .diff-card h4 { color: var(--brand-fg); font-size: 0.9375rem; }
+    .diff-card p { font-size: 0.875rem; line-height: 1.6; max-width: 100%; }
+    .why-image-col {
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .why-image-col img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s var(--ease-out);
+    }
+    .why-image-col:hover img { transform: scale(1.03); }
+    @media (max-width: 900px) {
+      .why-us-layout { grid-template-columns: 1fr; }
+      .why-image-col { aspect-ratio: 16/9; }
+    }
+    @media (max-width: 540px) {
+      .differentiators-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Contact section ── */
+    #contact {
+      padding-block: var(--section-pad);
+      background: var(--canvas);
+      position: relative;
+      z-index: 1;
+    }
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: clamp(2rem, 6vw, 5rem);
+      align-items: start;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-info h2 { margin-bottom: 0.25rem; }
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.875rem;
+    }
+    .contact-detail-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--accent-soft);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .contact-detail-icon svg { color: var(--brand-accent); }
+    .contact-detail-body { display: flex; flex-direction: column; gap: 0.2rem; }
+    .contact-detail-body strong { font-size: 0.8125rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; }
+    .contact-detail-body a { color: var(--brand-accent); text-decoration: none; font-weight: 500; transition: color 0.18s; }
+    .contact-detail-body a:hover { color: var(--brand-accent-2); text-decoration: underline; }
+
+    /* Form */
+    .contact-form-wrap {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: clamp(1.75rem, 4vw, 2.75rem);
+      box-shadow: 0 4px 24px rgba(26,77,143,0.06);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .form-group label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--brand-fg);
+      letter-spacing: 0.02em;
+    }
+    .form-group input,
+    .form-group textarea {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--brand-fg);
+      background: var(--canvas);
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      padding: 0.6875rem 0.875rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--text-muted); }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--brand-accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-submit { width: 100%; margin-top: 0.5rem; }
+    .form-message {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      border-radius: 7px;
+      padding: 0.6rem 0.875rem;
+      display: none;
+    }
+    .form-message.success { background: rgba(26,77,143,0.08); color: var(--brand-accent); display: block; }
+    .form-message.error { background: rgba(200,30,30,0.07); color: #c01e1e; display: block; }
+    @media (max-width: 860px) {
+      .contact-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 540px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* ── Scroll-reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+    }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.08s; }
+    .reveal-delay-2 { transition-delay: 0.16s; }
+    .reveal-delay-3 { transition-delay: 0.24s; }
+    .reveal-delay-4 { transition-delay: 0.32s; }
+
+    /* ── Keyframes ── */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes underlineIn {
+      to { transform: scaleX(1); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @keyframes glow-pulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    /* ── Reduced motion ── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        transition-delay: 0ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+      .page-hero-kicker,
+      .page-hero-inner h1,
+      .page-hero-inner .hero-lede,
+      .page-hero-actions,
+      .hero-scroll-cue { opacity: 1; transform: none; animation: none; }
+      .page-hero-inner h1 em::after { transform: scaleX(1); animation: none; }
+    }
+
+    /* ── Thin decorative SVG lines ── */
+    .svg-rule {
+      display: block;
+      width: 100%;
+      overflow: visible;
+      margin-block: 0;
+    }
+
+    /* ── Accent number display ── */
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem 2.5rem;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .stat-item { display: flex; flex-direction: column; gap: 0.2rem; }
+    .stat-item strong {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--brand-accent);
+      line-height: 1;
+    }
+    .stat-item span { font-size: 0.8125rem; color: var(--text-muted); }
+
+    /* ── SVG decorative strip between hero and marquee ── */
+    .hero-svg-deco {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60px;
+      pointer-events: none;
+      z-index: 2;
+    }
+  </style>
+<style id="split-band-fix">.split-band{align-items:stretch}.split-image-col img{height:100%;object-fit:cover}</style>
+</head>
+<body>
+<!-- lpb-header:start — edit partials/header.html, not this block -->
+<nav id="nav">
+  <style>
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: transparent;
+      transition: background 0.4s ease, box-shadow 0.4s ease, backdrop-filter 0.4s ease;
+    }
+    #nav.scrolled {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.08);
+    }
+    #nav .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    #nav .nav-brand {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    #nav .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    #nav .nav-links a {
+      display: block;
+      padding: 0.5rem 0.875rem;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      border-radius: 6px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    #nav .nav-links a:hover {
+      color: var(--brand-accent, #1a4d8f);
+      background: rgba(26,77,143,0.07);
+    }
+    #nav .nav-links a.nav-active {
+      color: var(--brand-accent, #1a4d8f);
+      font-weight: 600;
+    }
+    #nav .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1.25rem;
+      background: var(--brand-accent, #1a4d8f);
+      color: #ffffff;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      border-radius: 8px;
+      flex-shrink: 0;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    #nav .nav-cta:hover {
+      background: var(--brand-accent-2, #133767);
+      transform: translateY(-1px);
+    }
+    #nav .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      border-radius: 6px;
+      transition: background 0.2s ease;
+    }
+    #nav .nav-hamburger:hover {
+      background: rgba(26,77,143,0.07);
+    }
+    #nav .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--brand-fg, #111111);
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    #nav.mobile-open .nav-hamburger span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    #nav.mobile-open .nav-hamburger span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    #nav.mobile-open .nav-hamburger span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+    #nav .nav-mobile-panel {
+      display: none;
+      position: absolute;
+      top: 70px;
+      left: 0;
+      right: 0;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(0,0,0,0.07);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      padding: 1rem 2rem 1.5rem;
+    }
+    #nav.mobile-open .nav-mobile-panel {
+      display: block;
+    }
+    #nav .nav-mobile-panel ul {
+      list-style: none;
+      margin: 0 0 1rem;
+      padding: 0;
+    }
+    #nav .nav-mobile-panel ul li a {
+      display: block;
+      padding: 0.75rem 0;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--brand-fg, #111111);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      transition: color 0.2s ease;
+    }
+    #nav .nav-mobile-panel ul li:last-child a {
+      border-bottom: none;
+    }
+    #nav .nav-mobile-panel ul li a:hover {
+      color: var(--brand-accent, #1a4d8f);
+    }
+    #nav .nav-mobile-panel .nav-cta {
+      width: 100%;
+      justify-content: center;
+      padding: 0.8rem 1.25rem;
+    }
+    @media (max-width: 768px) {
+      #nav .nav-links,
+      #nav .nav-cta {
+        display: none;
+      }
+      #nav .nav-hamburger {
+        display: flex;
+      }
+    }
+  </style>
+
+  <div class="nav-inner">
+    <a href="#home" class="nav-brand"><img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/testify-solutions.png" alt="Testify Solutions logo" style="max-height:40px;width:auto;object-fit:contain;display:block" loading="lazy"></a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why-us">Why Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Get in Touch</a>
+    <button class="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="nav-mobile-panel" aria-hidden="true">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why-us">Why Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Get in Touch</a>
+  </div>
+
+  <script>
+    (function () {
+      var nav = document.getElementById('nav');
+      if (!nav) return;
+
+      // Scroll state
+      function updateScroll() {
+        if (window.scrollY > 20) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      }
+      window.addEventListener('scroll', updateScroll, { passive: true });
+      updateScroll();
+
+      // Hamburger toggle
+      var hamburger = nav.querySelector('.nav-hamburger');
+      var mobilePanel = nav.querySelector('.nav-mobile-panel');
+      if (hamburger && mobilePanel) {
+        hamburger.addEventListener('click', function () {
+          var isOpen = nav.classList.toggle('mobile-open');
+          hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          mobilePanel.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+        });
+      }
+
+      // Close mobile menu on link click
+      var mobileLinks = nav.querySelectorAll('.nav-mobile-panel a');
+      mobileLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          nav.classList.remove('mobile-open');
+          if (hamburger) hamburger.setAttribute('aria-expanded', 'false');
+          if (mobilePanel) mobilePanel.setAttribute('aria-hidden', 'true');
+        });
+      });
+
+      // Smooth scroll for all anchor links in the nav
+      var allNavLinks = nav.querySelectorAll('a[href^="#"]');
+      allNavLinks.forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          var target = document.querySelector(link.getAttribute('href'));
+          if (target) {
+            e.preventDefault();
+            var offset = 70;
+            var top = target.getBoundingClientRect().top + window.scrollY - offset;
+            window.scrollTo({ top: top, behavior: 'smooth' });
+          }
+        });
+      });
+
+      // Active link on scroll
+      function updateActive() {
+        var sections = ['home','about','services','why-us','contact'];
+        var current = '';
+        sections.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) {
+            var rect = el.getBoundingClientRect();
+            if (rect.top <= 90) current = id;
+          }
+        });
+        var desktopLinks = nav.querySelectorAll('.nav-links a');
+        desktopLinks.forEach(function (a) {
+          var href = a.getAttribute('href').replace('#','');
+          a.classList.toggle('nav-active', href === current);
+        });
+      }
+      window.addEventListener('scroll', updateActive, { passive: true });
+      updateActive();
+    })();
+  </script>
+</nav>
+<!-- lpb-header:end -->
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<main id="main" tabindex="-1">
+
+  <!-- ── HERO ── -->
+  <section class="page-hero" id="home">
+    <div class="page-hero-bg" aria-hidden="true">
+      <img src="assets/hero-bg.jpg" alt="" loading="eager" fetchpriority="high">
+    </div>
+    <div class="page-hero-scrim" aria-hidden="true"></div>
+
+    <div class="page-hero-content">
+      <div class="container">
+        <div class="page-hero-inner">
+          <p class="page-hero-kicker">Testify Solutions</p>
+          <h1>Welcome to <em>Testify</em><br>Solutions</h1>
+          <p class="hero-lede">We are building something worth your attention. If you have a problem to solve or a project in mind, we want to hear from you. Reach out today and let's start a conversation.</p>
+          <div class="page-hero-actions">
+            <a href="#contact" class="btn btn-primary">Get in Touch</a>
+            <a href="#about" class="btn btn-ghost">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll-cue" aria-hidden="true">
+      <span>Scroll</span>
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="var(--brand-accent)">
+        <polyline points="5 8 10 13 15 8"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ── MARQUEE ── -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item">Straight Communication</span>
+      <span class="marquee-item">Clear Outcomes</span>
+      <span class="marquee-item">Full Accountability</span>
+      <span class="marquee-item">Direct Access</span>
+      <span class="marquee-item">Honest Assessment</span>
+      <span class="marquee-item">Results Over Activity</span>
+      <span class="marquee-item">Project &amp; Ongoing Work</span>
+      <span class="marquee-item">Trusted Delivery</span>
+      <!-- duplicate for seamless loop -->
+      <span class="marquee-item">Straight Communication</span>
+      <span class="marquee-item">Clear Outcomes</span>
+      <span class="marquee-item">Full Accountability</span>
+      <span class="marquee-item">Direct Access</span>
+      <span class="marquee-item">Honest Assessment</span>
+      <span class="marquee-item">Results Over Activity</span>
+      <span class="marquee-item">Project &amp; Ongoing Work</span>
+      <span class="marquee-item">Trusted Delivery</span>
+    </div>
+  </div>
+
+  <!-- ── ABOUT ── -->
+  <section id="about">
+    <div class="container">
+      <div class="split-band">
+        <div class="split-image-col reveal">
+          <img src="assets/about-img.jpg" alt="Two professionals having a direct honest conversation at a meeting table" loading="lazy">
+        </div>
+        <div class="split-content-col">
+          <div class="reveal">
+            <span class="kicker">Who We Are</span>
+            <span class="section-rule"></span>
+            <h2>About Testify Solutions</h2>
+          </div>
+          <p class="reveal reveal-delay-1">Testify Solutions is a company focused on delivering clear, honest results for the people and organisations it works with. The name reflects a commitment to work that speaks for itself — outcomes you can point to, processes you can trust, and a team that takes accountability seriously.</p>
+          <p class="reveal reveal-delay-2">We are at an early stage of sharing our story publicly. The best way to understand what we do and whether we are the right fit for your needs is to get in contact directly. We welcome direct conversations over vague promises, and we would rather learn about your specific situation than ask you to guess whether our work applies to you.</p>
+          <div class="stat-row reveal reveal-delay-3">
+            <div class="stat-item">
+              <strong>Direct</strong>
+              <span>Honest conversations, every time</span>
+            </div>
+            <div class="stat-item">
+              <strong>Clear</strong>
+              <span>Outcomes you can point to</span>
+            </div>
+            <div class="stat-item">
+              <strong>Accountable</strong>
+              <span>Ownership at every stage</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SERVICES ── -->
+  <section id="services">
+    <div class="container">
+      <div class="services-layout">
+        <div class="services-text">
+          <div class="reveal">
+            <span class="kicker">What We Offer</span>
+            <span class="section-rule"></span>
+            <h2>What We Do</h2>
+          </div>
+          <p class="reveal reveal-delay-1">Testify Solutions works with clients on a project and ongoing basis. The scope of what we offer is best discussed directly, because we prefer to understand your context before describing how we can contribute to it.</p>
+          <p class="reveal reveal-delay-2">If you have a specific challenge or outcome in mind, contact us and describe it. We will respond with an honest assessment of how we can help, what that would involve, and what it would not involve. We do not believe in overselling scope or under-delivering on expectations.</p>
+          <div class="reveal reveal-delay-3" style="margin-top: 1rem;">
+            <a href="#contact" class="btn btn-primary">Get in Touch</a>
+          </div>
+        </div>
+        <div>
+          <div class="services-card reveal reveal-delay-1">
+            <div class="services-card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Project-Based Engagements</h3>
+            <p>Defined scope, clear timelines, and direct accountability from start to finish. Tell us your challenge and we will propose what a focused engagement would look like.</p>
+          </div>
+          <div class="services-card reveal reveal-delay-2" style="margin-top: 1.25rem;">
+            <div class="services-card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <h3>Ongoing Partnerships</h3>
+            <p>For organisations that need consistent support over time, we work on a continuing basis with the same directness and accountability as a project engagement.</p>
+          </div>
+          <div class="services-card reveal reveal-delay-3" style="margin-top: 1.25rem;">
+            <div class="services-card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h3>Honest Scoping Conversations</h3>
+            <p>Not sure where to start? We will talk through what you are facing and give you a clear read on whether and how we can help — no sales pressure involved.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WHY US ── -->
+  <section id="why-us">
+    <div class="container">
+      <div style="max-width: 54rem; margin-bottom: clamp(2.5rem, 5vw, 4rem);">
+        <div class="reveal">
+          <span class="kicker">Why Work With Us</span>
+          <span class="section-rule"></span>
+          <h2>Why Work With Us</h2>
+        </div>
+        <p class="reveal reveal-delay-1">Choosing who to work with matters. Here is what we believe defines how we operate, based on the principles we hold ourselves to.</p>
+      </div>
+
+      <div class="why-us-layout">
+        <div class="differentiators-grid">
+          <div class="diff-card reveal">
+            <div class="diff-card-num">01</div>
+            <h4>Straight Communication</h4>
+            <p>We tell you what we think, not what we assume you want to hear. That means clear timelines, honest scope assessments, and direct feedback in both directions.</p>
+          </div>
+          <div class="diff-card reveal reveal-delay-1">
+            <div class="diff-card-num">02</div>
+            <h4>Accountability at Every Stage</h4>
+            <p>We take ownership of the work we agree to do. If something is not going to plan, we surface it early rather than wait for a deadline to force the conversation.</p>
+          </div>
+          <div class="diff-card reveal reveal-delay-2">
+            <div class="diff-card-num">03</div>
+            <h4>Results Over Activity</h4>
+            <p>We measure success by what actually changes for you, not by the volume of tasks completed or reports produced. The work should produce something you can point to.</p>
+          </div>
+          <div class="diff-card reveal reveal-delay-3">
+            <div class="diff-card-num">04</div>
+            <h4>Direct Access</h4>
+            <p>When you work with Testify Solutions, you are in contact with the people doing the work. There is no layer of account management insulating you from delivery.</p>
+          </div>
+        </div>
+        <div class="why-image-col reveal reveal-delay-2">
+          <img src="assets/why-us-img.jpg" alt="Professional reviewing clear results on a screen with focused confidence" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-layout">
+        <div class="contact-info">
+          <div class="reveal">
+            <span class="kicker">Start a Conversation</span>
+            <span class="section-rule"></span>
+            <h2>Get in Touch</h2>
+          </div>
+          <p class="reveal reveal-delay-1">The quickest way to find out whether Testify Solutions is the right fit for your needs is to send us a message. Tell us what you are working on or what problem you are trying to solve, and we will get back to you with an honest response.</p>
+          <p class="reveal reveal-delay-2">Email us directly at <a href="mailto:shrutikapile16@gmail.com" style="color: var(--brand-accent); font-weight: 500; text-decoration: none;">shrutikapile16@gmail.com</a> and we will take it from there.</p>
+
+          <div class="contact-detail reveal reveal-delay-3">
+            <div class="contact-detail-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="contact-detail-body">
+              <strong>Email</strong>
+              <a href="mailto:shrutikapile16@gmail.com">shrutikapile16@gmail.com</a>
+            </div>
+          </div>
+
+          <!-- Decorative SVG motif -->
+          <div style="margin-top: 2rem; opacity: 0.18;" aria-hidden="true">
+            <svg class="svg-rule" height="60" viewBox="0 0 400 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M0 30 Q50 10 100 30 Q150 50 200 30 Q250 10 300 30 Q350 50 400 30" stroke="#1a4d8f" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>
+              <circle cx="200" cy="30" r="4" fill="#1a4d8f"/>
+              <circle cx="100" cy="30" r="2.5" fill="#1a4d8f"/>
+              <circle cx="300" cy="30" r="2.5" fill="#1a4d8f"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap reveal reveal-delay-1">
+          <form id="contact-form" novalidate aria-label="Contact form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cf-name">Name</label>
+                <input type="text" id="cf-name" name="name" placeholder="Your name" autocomplete="name" required>
+              </div>
+              <div class="form-group">
+                <label for="cf-email">Email</label>
+                <input type="email" id="cf-email" name="email" placeholder="your@email.com" autocomplete="email" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cf-phone">Phone</label>
+                <input type="tel" id="cf-phone" name="phone" placeholder="Your phone number" autocomplete="tel">
+              </div>
+              <div class="form-group">
+                <label for="cf-company">Company</label>
+                <input type="text" id="cf-company" name="company" placeholder="Your company" autocomplete="organization">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cf-message">Message</label>
+              <textarea id="cf-message" name="message" placeholder="Tell us what you are working on or the problem you want to solve…" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary form-submit">Send Message</button>
+            <div class="form-message" id="cf-message-status" role="alert" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── Main script ── -->
+<script>
+  'use strict';
+
+  /* ── Scroll reveal ── */
+  try {
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && revealEls.length) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(el => io.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('in'));
+    }
+  } catch(e) {}
+
+  /* ── Smooth scroll for in-page anchor CTAs ── */
+  try {
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  } catch(e) {}
+
+  /* ── Pause animations on hidden tab ── */
+  try {
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        document.body.classList.add('paused');
+      } else {
+        document.body.classList.remove('paused');
+      }
+    });
+  } catch(e) {}
+
+  /* ── Reduced motion: pin final states ── */
+  try {
+    const mql = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function applyReducedMotion(reduced) {
+      if (reduced) {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+      }
+    }
+    applyReducedMotion(mql.matches);
+    mql.addEventListener('change', e => applyReducedMotion(e.matches));
+  } catch(e) {}
+</script>
+
+<!-- ── Contact form script (isolated) ── -->
+<script>
+  'use strict';
+  (function() {
+    const PROJECT_ID = "testify-solutions";
+
+    var form = document.getElementById('contact-form');
+    var statusEl = document.getElementById('cf-message-status');
+
+    if (!form || !statusEl) return;
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      var nameEl = document.getElementById('cf-name');
+      var emailEl = document.getElementById('cf-email');
+      var phoneEl = document.getElementById('cf-phone');
+      var companyEl = document.getElementById('cf-company');
+      var messageEl = document.getElementById('cf-message');
+
+      if (!nameEl || !emailEl || !messageEl) return;
+
+      var name = nameEl.value.trim();
+      var email = emailEl.value.trim();
+      var phone = phoneEl ? phoneEl.value.trim() : '';
+      var company = companyEl ? companyEl.value.trim() : '';
+      var message = messageEl.value.trim();
+
+      if (!name || !email || !message) {
+        statusEl.className = 'form-message error';
+        statusEl.textContent = 'Please fill in your name, email, and message.';
+        return;
+      }
+
+      var submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; }
+      statusEl.className = 'form-message';
+      statusEl.textContent = '';
+
+      fetch('https://studio.forgegrowth.agency/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          projectId: PROJECT_ID,
+          name: name,
+          email: email,
+          phone: phone,
+          company: company,
+          message: message
+        })
+      })
+      .then(function(res) {
+        return res.json().then(function(data) {
+          return { ok: res.ok, status: res.status, data: data };
+        });
+      })
+      .then(function(result) {
+        if (result.ok) {
+          statusEl.className = 'form-message success';
+          statusEl.textContent = 'Message sent. We will get back to you with an honest response.';
+          form.reset();
+        } else {
+          var msg = (result.data && result.data.error) ? result.data.error : 'Something went wrong. Please try emailing us directly at shrutikapile16@gmail.com.';
+          statusEl.className = 'form-message error';
+          statusEl.textContent = msg;
+        }
+      })
+      .catch(function() {
+        statusEl.className = 'form-message error';
+        statusEl.textContent = 'Could not send your message right now. Please email us directly at shrutikapile16@gmail.com.';
+      })
+      .finally(function() {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Send Message'; }
+      });
+    });
+  })();
+</script><!-- lpb-footer:start — edit partials/footer.html, not this block -->
+<footer id="footer">
+  <style>
+    #footer {
+      background: var(--brand-fg, #111111);
+      color: rgba(255,255,255,0.75);
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    }
+    #footer .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 4rem 2rem 2rem;
+    }
+    #footer .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    #footer .footer-brand-col {}
+    #footer .footer-brand-logo {
+      display: block;
+      margin-bottom: 1rem;
+    }
+    #footer .footer-tagline {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.55);
+      max-width: 28ch;
+      margin: 0 0 1.5rem;
+    }
+    #footer .footer-email-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--brand-accent, #1a4d8f);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    #footer .footer-email-link:hover {
+      color: rgba(255,255,255,0.9);
+    }
+    #footer .footer-col-heading {
+      font-family: var(--font-display, 'Space Grotesk', system-ui, sans-serif);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin: 0 0 1.25rem;
+    }
+    #footer .footer-nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    #footer .footer-nav-list a {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    #footer .footer-nav-list a:hover {
+      color: rgba(255,255,255,0.95);
+    }
+    #footer .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 2rem;
+      flex-wrap: wrap;
+    }
+    #footer .footer-copy {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.3);
+      margin: 0;
+    }
+    #footer .footer-accent-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brand-accent, #1a4d8f);
+      margin: 0 0.4rem;
+      vertical-align: middle;
+    }
+    #footer .footer-back-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      transition: color 0.2s ease;
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+    }
+    #footer .footer-back-top:hover {
+      color: rgba(255,255,255,0.75);
+    }
+    #footer .footer-back-top svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 768px) {
+      #footer .footer-top {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      #footer .footer-tagline {
+        max-width: none;
+      }
+      #footer .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+    }
+  </style>
+
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand-col">
+        <span class="footer-brand-logo"><img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/testify-solutions.png" alt="Testify Solutions logo" style="max-height:32px;width:auto;object-fit:contain;display:block" loading="lazy"></span>
+        <p class="footer-tagline">Helping businesses grow with clarity, strategy, and work that actually moves the needle.</p>
+        <a href="mailto:shrutikapile16@gmail.com" class="footer-email-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+          shrutikapile16@gmail.com
+        </a>
+      </div>
+
+      <div>
+        <p class="footer-col-heading">Navigate</p>
+        <ul class="footer-nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why-us">Why Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="footer-col-heading">Work Together</p>
+        <ul class="footer-nav-list">
+          <li><a href="#contact">Start a Project</a></li>
+          <li><a href="#services">Our Services</a></li>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#contact">Get a Quote</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">
+        &copy; <span id="footer-year"></span> All rights reserved.<span class="footer-accent-dot"></span>Built with intention.
+      </p>
+      <button class="footer-back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        Back to top
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18,15 12,9 6,15"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        var yearEl = document.getElementById('footer-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+      } catch (e) {}
+    })();
+  </script>
+</footer>
+<!-- lpb-footer:end -->
+</body>
+</html>
+
